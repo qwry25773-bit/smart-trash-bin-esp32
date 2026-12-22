@@ -1,0 +1,30 @@
+CREATE DATABASE IF NOT EXISTS iot_system CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE iot_system;
+
+CREATE TABLE IF NOT EXISTS devices (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  device_id VARCHAR(50) NOT NULL UNIQUE,
+  name VARCHAR(100) NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS states (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  device_id VARCHAR(50) NOT NULL,
+  `mode` VARCHAR(20) NOT NULL,
+  input_value DECIMAL(6,1) NULL,
+  output_value INT NOT NULL DEFAULT 0,
+  lid VARCHAR(10) NOT NULL DEFAULT 'closed',
+  timer_s INT NOT NULL DEFAULT 0,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  INDEX idx_device_id (device_id, id)
+);
+
+CREATE TABLE IF NOT EXISTS commands (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  device_id VARCHAR(50) NOT NULL,
+  command VARCHAR(30) NOT NULL,
+  `value` VARCHAR(30) NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+INSERT IGNORE INTO devices (device_id, name) VALUES ('BIN-01', 'Умная мусорная корзина');

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Умная мусорная корзина</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="panel">
+  <header class="top">
+    <h1>Умная мусорная корзина</h1>
+    <span id="device-id" class="badge"></span>
+  </header>
+
+  <p id="error" class="error" hidden></p>
+
+  <section class="mode-block">
+    <p class="label">Текущий режим</p>
+    <p id="mode" class="mode-name"></p>
+    <p id="mode-info" class="mode-info"></p>
+  </section>
+
+  <section class="cards">
+    <div class="card">
+      <p class="label">Расстояние</p>
+      <p id="distance" class="value"></p>
+    </div>
+    <div class="card">
+      <p class="label">Крышка</p>
+      <p id="lid" class="value"></p>
+    </div>
+    <div class="card">
+      <p class="label">Угол сервопривода</p>
+      <p id="angle" class="value"></p>
+    </div>
+    <div class="card">
+      <p class="label">Таймер закрытия</p>
+      <p id="timer" class="value"></p>
+    </div>
+  </section>
+
+  <section>
+    <p class="label">Сменить режим</p>
+    <div id="buttons" class="buttons"></div>
+  </section>
+
+  <section>
+    <p class="label">История состояний (последние 10 записей)</p>
+    <div class="table-wrap">
+      <table class="history">
+        <thead>
+          <tr>
+            <th>Время</th>
+            <th>Режим</th>
+            <th>Расстояние</th>
+            <th>Крышка</th>
+            <th>Угол</th>
+          </tr>
+        </thead>
+        <tbody id="history"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <p class="label">State (JSON)</p>
+    <pre id="json" class="json"></pre>
+  </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
